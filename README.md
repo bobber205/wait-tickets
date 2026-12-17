@@ -5,7 +5,7 @@
 <h1 align="center">wait-tickets</h1>
 
 <p align="center">
-  <strong>Git-native ticket CLI & unified cross-repo task board for <code>wait-projects</code> — zero dependencies, plain Markdown + YAML frontmatter.</strong>
+  <strong>Git-native ticket CLI & unified cross-repo task board — zero dependencies, plain Markdown + YAML frontmatter.</strong>
 </p>
 
 <p align="center">
@@ -17,23 +17,23 @@
   &nbsp;·&nbsp;
   <a href="#model-routing"><strong>Model Routing</strong></a>
   &nbsp;·&nbsp;
-  <a href="#ticket-lifecycle"><strong>Lifecycle</strong></a>
+  <a href="#for-ai-agents"><strong>For AI Agents</strong></a>
 </p>
 
 ---
 
 ## Why `wait-tickets`?
 
-- **Git-native & human-readable** — Every ticket is a Markdown file right inside the repo (`tickets/<PREFIX>-###-*.md`), versioned alongside the code and PRs.
+- **Git-native & human-readable** — Every ticket is a Markdown file right inside your repo (`tickets/<PREFIX>-###-*.md`), versioned alongside code and PRs.
 - **Zero external dependencies** — Single Python 3 standard-library script (`tickets.py`), no database, no SaaS, no sync lag.
 - **Built for AI + human collaboration** — Tracks `touches` (file/folder ownership so parallel agents don't collide), recommended `--model` routing, branch claims, and PR links.
-- **Unified cross-repo board** — Generates a single static HTML dashboard (`~/personal/wait-projects/board.html`) showing what's up next and in flight across every repo.
+- **Unified cross-repo board** — Generates a single static HTML dashboard (`<workspace>/board.html`) showing what's up next and in flight across every repo in your workspace folder.
 
 ---
 
 ## Repo Layout
 
-Each repo under `~/personal/wait-projects/` keeps a lightweight `tickets/` directory:
+Each repo in your workspace keeps a lightweight `tickets/` directory:
 
 ```text
 tickets/
@@ -48,25 +48,28 @@ tickets/
 
 ## Install
 
-Symlink `tickets.py` onto your `PATH`:
+Clone the repo and symlink `tickets.py` onto your `PATH`:
 
 ```sh
-chmod +x ~/personal/wait-projects/wait-tickets/tickets.py
-ln -sf ~/personal/wait-projects/wait-tickets/tickets.py ~/.local/bin/wait-tickets
+git clone https://github.com/bobber205/wait-tickets.git ~/projects/wait-tickets
+chmod +x ~/projects/wait-tickets/tickets.py
+ln -sf ~/projects/wait-tickets/tickets.py ~/.local/bin/wait-tickets
 ```
+
+By default, `wait-tickets` treats the parent directory of `wait-tickets/` as your workspace root (or pass `--workspace /path/to/repos` to override).
 
 ---
 
 ## Quick Start
 
 ```sh
-# Initialize tickets in a new repo
-wait-tickets init --prefix WP --name "WaitPaste" --accent "#4f6ef7" --repo-url "https://github.com/bobber205/wait-paste"
+# Initialize tickets in any git repo
+wait-tickets init --prefix APP --name "MyApp" --accent "#4f6ef7" --repo-url "https://github.com/you/my-app"
 
 # Create a feature and file a task
-wait-tickets feature --title "Windows Version"
-wait-tickets new task --feature windows-version --title "Scaffold .NET 8 WPF solution" \
-  --model "Gemini 4 Neon (Low)" --touches "windows/" --by "Alex"
+wait-tickets feature --title "Offline Sync"
+wait-tickets new task --feature offline-sync --title "Add local SQLite cache" \
+  --model "Gemini 4 Neon (Low)" --touches "src/storage/" --by "Alex"
 
 # See what's up next & rebuild the unified board
 wait-tickets next
@@ -77,7 +80,7 @@ wait-tickets board --prs
 
 ## Commands
 
-Run inside any `wait-projects` repo (or pass `--repo <name>` from anywhere):
+Run inside any initialized repo (or pass `--repo <name>` / `--workspace <dir>` from anywhere):
 
 | Command | Description |
 |---|---|
@@ -90,12 +93,12 @@ Run inside any `wait-projects` repo (or pass `--repo <name>` from anywhere):
 | `wait-tickets top <ID>` | Move a ticket to `#1` in `order.txt` |
 | `wait-tickets move <ID> <POS>` | Move a ticket to position `POS` in `order.txt` |
 | `wait-tickets claim <ID> --by "<WHO>"` | Mark ticket `in-progress` on the current `ticket/<ID>-*` branch |
-| `wait-tickets set <ID> key=value ...` | Update frontmatter fields (e.g. `status=blocked "blocked_on=Alex: ..."`) |
+| `wait-tickets set <ID> key=value ...` | Update frontmatter fields (e.g. `status=blocked "blocked_on=Name: ..."`) |
 | `wait-tickets log <ID> --by "<WHO>" "<msg>"` | Append a timestamped entry to the ticket's `## Log` |
 | `wait-tickets done <ID> --by "<WHO>" --pr <url> --note "<summary>"` | Mark ticket `done` with PR link and one-line summary |
 | `wait-tickets prune` | Remove closed (`done` / `dropped`) IDs from `order.txt` |
 | `wait-tickets lint [--all]` | Validate frontmatter, statuses, `touches`, and `order.txt` |
-| `wait-tickets board [--prs]` | Rebuild `~/personal/wait-projects/board.html` |
+| `wait-tickets board [--prs]` | Rebuild `<workspace>/board.html` |
 
 ---
 
@@ -125,10 +128,9 @@ Every ticket specifies `--model` so work is routed to the right tier:
 
 ## For AI Agents
 
-Drop a short block into your repo's `AGENTS.md` (or load the `wait-tickets` skill) so any coding agent automatically follows the queue:
+Drop a short block into your repo's `AGENTS.md` (or agent instructions) so any coding agent automatically follows the queue:
 
 - **Before starting work:** Run `wait-tickets next` to pick the highest-priority startable ticket whose `touches` do not overlap with any in-flight ticket (`wait-tickets active`).
 - **Before filing a new ticket:** Run `wait-tickets list` first to avoid duplicates, and always pass `--model` and `--touches`.
 - **Parked features:** Future/backlog feature sets use `status: parked` in `tickets/features/<slug>.md` so they stay documented without blocking the active queue.
 - **Validation:** Always run `wait-tickets lint` before opening a PR.
-
