@@ -1,4 +1,8 @@
-<h1 align="center">🎫 wait-tickets</h1>
+<p align="center">
+  <img src="docs/icon.png" alt="WaitTickets icon" width="112">
+</p>
+
+<h1 align="center">wait-tickets</h1>
 
 <p align="center">
   <strong>Git-native ticket CLI & unified cross-repo task board for <code>wait-projects</code> — zero dependencies, plain Markdown + YAML frontmatter.</strong>
