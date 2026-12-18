@@ -110,8 +110,8 @@ Every ticket specifies `--model` so work is routed to the right tier:
 |---|---|---|
 | **Architecture / Hard** | `Gemini 4 Neon (Low)`, `Opus 5.5` *(Medium only if really needed)* | Complex architecture, judgement-heavy design, tricky debugging, multi-system work |
 | **Multi-step Orchestration** | `Orchestrator` | Multi-step feature implementations where a planner coordinates a fast executor |
-| **Standard Implementation** | `Gemini 4 Hydrogen (Medium)`, `Sonnet 5.5` | Well-specified single-area changes, refactors, wiring, clear-repro bugs |
-| **Small / Mechanical** | `Gemini 4 Hydrogen (Low)`, `Haiku 5.5` | Small edits, CI/packaging tweaks, copy or config updates |
+| **Standard Implementation** | `Gemini 4 Helium (Medium)`, `Sonnet 5.5` *(prefer Helium over Hydrogen)* | Well-specified single-area changes, refactors, wiring, clear-repro bugs |
+| **Small / Mechanical** | `Gemini 4 Helium (Low)`, `Haiku 5.5` *(prefer Helium over Hydrogen)* | Small edits, CI/packaging tweaks, copy or config updates |
 | **Open-ended / Research** | `Fable 5.2`, `Fable 5.1` | Unusually hard or open-ended problems |
 
 ---

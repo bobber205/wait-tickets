@@ -55,9 +55,11 @@ FEATURE_FIELDS = ["id", "title", "status", "created", "updated"]
 LISTS = {"touches"}
 
 MODELS = [
-    # Gemini (Antigravity) — Neon capped at Low (or Medium if really needed); Hydrogen up to Medium
+    # Gemini (Antigravity) — Neon capped at Low (or Medium if really needed); prefer Helium over Hydrogen (up to Medium)
     "Gemini 4 Neon (Low)",
     "Gemini 4 Neon (Medium)",
+    "Gemini 4 Helium (Low)",
+    "Gemini 4 Helium (Medium)",
     "Gemini 4 Hydrogen (Low)",
     "Gemini 4 Hydrogen (Medium)",
     "Orchestrator",
